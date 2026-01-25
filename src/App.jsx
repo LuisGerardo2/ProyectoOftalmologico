@@ -9,6 +9,7 @@ export default function App() {
     id: '',
     imagen: '',
     estatura: '',
+    peso: '',
     cir_abd: '',
     pre_san: '',
     colest: '',
@@ -19,26 +20,26 @@ export default function App() {
     rit_card: '',
     cons_alcoh: '',
     act_fis: '',
-    tipo: '',
-    peso:''
+    tipo: ''
   });
 
   const [mensaje, setMensaje] = useState('');
   const [error, setError] = useState('');
   const [pacientes, setPacientes] = useState([]);
   const [tamañoImagen, setTamañoImagen] = useState(150);
+
   const placeholders = {
-  act_fis: 'Actividad física',
-  cons_alcoh: 'Consumo de alcohol',
-  rit_card: 'Ritmo cardíaco',
-  ries_card: 'Riesgo cardíaco',
-  cons_tab: 'Consumo de tabaco',
-  azu_sangui: 'Azúcar en sangre',
-  albumina: 'Nivel de albúmina',
-  colest: 'Colesterol',
-  pre_san: 'Presión sanguínea',
-  cir_abd: 'Circunferencia abdominal'
-};
+    act_fis: 'Actividad física',
+    cons_alcoh: 'Consumo de alcohol',
+    rit_card: 'Ritmo cardíaco',
+    ries_card: 'Riesgo cardíaco',
+    cons_tab: 'Consumo de tabaco',
+    azu_sangui: 'Azúcar en sangre',
+    albumina: 'Nivel de albúmina',
+    colest: 'Colesterol',
+    pre_san: 'Presión sanguínea',
+    cir_abd: 'Circunferencia abdominal'
+  };
 
   const [busqueda, setBusqueda] = useState({
     nombre: '',
@@ -74,7 +75,8 @@ export default function App() {
           ...form,
           id: Number(form.id),
           edad: Number(form.edad),
-          estatura: Number(form.estatura)
+          estatura: Number(form.estatura),
+          peso: Number(form.peso)
         })
       });
 
@@ -89,6 +91,7 @@ export default function App() {
         id: '',
         imagen: '',
         estatura: '',
+        peso: '',
         cir_abd: '',
         pre_san: '',
         colest: '',
@@ -99,8 +102,7 @@ export default function App() {
         rit_card: '',
         cons_alcoh: '',
         act_fis: '',
-        tipo: '',
-        peso:''
+        tipo: ''
       });
     } catch (err) {
       setError(err.message);
@@ -126,110 +128,7 @@ export default function App() {
     <main className="p-4 max-w-md mx-auto">
       <h1 className="text-2xl font-bold mb-4">Agregar Paciente</h1>
 
-      <form onSubmit={handleSubmit} className="flex flex-col gap-3">
-      {[
-  'act_fis','cons_alcoh','rit_card','ries_card','cons_tab',
-  'azu_sangui','albumina','colest','pre_san','cir_abd'
-].map((campo) => (
-  <input
-    key={campo}
-    name={campo}
-    value={form[campo]}
-    onChange={handleChange}
-    placeholder={placeholders[campo]}
-    className="p-2 border rounded"
-    required
-  />
-))}
-
-        <input
-          name="id"
-          type="number"
-          value={form.id}
-          onChange={handleChange}
-          placeholder="ID"
-          className="p-2 border rounded"
-          required
-        />
-
-        <input
-          name="estatura"
-          type="number"
-          step="0.01"
-          value={form.estatura}
-          onChange={handleChange}
-          placeholder="Estatura (cm)"
-          className="p-2 border rounded"
-          required
-        />
-
-         <input
-          name="peso"
-          type="number"
-          step="0.01"
-          value={form.peso}
-          onChange={handleChange}
-          placeholder="Peso (kg)"
-          className="p-2 border rounded"
-          required
-        />
-
-        <input
-          name="nombre"
-          value={form.nombre}
-          onChange={handleChange}
-          placeholder="Nombre"
-          className="p-2 border rounded"
-          required
-        />
-
-        <input
-          name="edad"
-          type="number"
-          value={form.edad}
-          onChange={handleChange}
-          placeholder="Edad"
-          className="p-2 border rounded"
-          required
-        />
-
-        <input
-          name="descripcion"
-          value={form.descripcion}
-          onChange={handleChange}
-          placeholder="Descripción"
-          className="p-2 border rounded"
-          required
-        />
-
-        <select
-          name="tipo"
-          value={form.tipo}
-          onChange={handleChange}
-          className="p-2 border rounded"
-          required
-        >
-          <option value="">Seleccione un área</option>
-          <option value="cardio">Cardio</option>
-          <option value="nafld">NAFLD</option>
-          <option value="features1">Features</option>
-          <option value="copd">COPD</option>
-          <option value="diabetes">Diabetes</option>
-          <option value="cirrhosis">Cirrhosis</option>
-        </select>
-
-        <input
-          name="imagen"
-          type="file"
-          accept="image/*"
-          onChange={handleChange}
-          className="p-2 border rounded"
-        />
-
-        <button className="bg-blue-600 text-white py-2 rounded">
-          Guardar
-        </button>
-      </form>
+   
 
       {mensaje && <p className="text-green-600 mt-3">{mensaje}</p>}
       {error && <p className="text-red-600 mt-3">{error}</p>}
@@ -241,16 +140,11 @@ export default function App() {
             key={campo}
             placeholder={`Buscar por ${campo}`}
             value={busqueda[campo]}
-            onChange={(e) =>
-              setBusqueda({ ...busqueda, [campo]: e.target.value })
-            }
+            onChange={(e) => setBusqueda({ ...busqueda, [campo]: e.target.value })}
             className="p-2 border rounded"
           />
         ))}
-        <button
-          onClick={handleBusqueda}
-          className="bg-green-600 text-white py-2 rounded"
-        >
+        <button onClick={handleBusqueda} className="bg-green-600 text-white py-2 rounded">
           Buscar
         </button>
       </div>
@@ -258,14 +152,7 @@ export default function App() {
       <h2 className="text-xl font-semibold mt-6">Pacientes</h2>
 
       <label>Tamaño imagen: {tamañoImagen}px</label>
-      <input
-        type="range"
-        min="50"
-        max="600"
-        value={tamañoImagen}
-        onChange={(e) => setTamañoImagen(Number(e.target.value))}
-        className="w-full"
-      />
+      <input type="range" min="50" max="600" value={tamañoImagen} onChange={(e) => setTamañoImagen(Number(e.target.value))} className="w-full" />
 
       <table className="w-full border mt-3 text-sm">
         <thead>

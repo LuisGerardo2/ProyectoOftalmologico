@@ -19,7 +19,8 @@ export default function App() {
     rit_card: '',
     cons_alcoh: '',
     act_fis: '',
-    tipo: ''
+    tipo: '',
+    peso:''
   });
 
   const [mensaje, setMensaje] = useState('');
@@ -98,7 +99,8 @@ export default function App() {
         rit_card: '',
         cons_alcoh: '',
         act_fis: '',
-        tipo: ''
+        tipo: '',
+        peso:''
       });
     } catch (err) {
       setError(err.message);
@@ -156,7 +158,18 @@ export default function App() {
           step="0.01"
           value={form.estatura}
           onChange={handleChange}
-          placeholder="Estatura (m)"
+          placeholder="Estatura (cm)"
+          className="p-2 border rounded"
+          required
+        />
+
+         <input
+          name="peso"
+          type="number"
+          step="0.01"
+          value={form.peso}
+          onChange={handleChange}
+          placeholder="Peso (kg)"
           className="p-2 border rounded"
           required
         />

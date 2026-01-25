@@ -23,15 +23,15 @@ client.connect().then(() => {
 
 
 app.post('/api/pacientes', async (req, res) => {
-  const { nombre, edad, descripcion, id, imagen, estatura,cir_abd, pre_san,colest, albumina, azu_sangui,cons_tab,ries_card,rit_card,cons_alcoh, act_fis, tipo  } = req.body;
+  const { nombre, edad, descripcion, id, imagen, estatura,cir_abd, pre_san,colest, albumina, azu_sangui,cons_tab,ries_card,rit_card,cons_alcoh, act_fis, tipo, peso  } = req.body;
 
   if (
-
     !nombre ||
     !descripcion ||
     isNaN(id) ||
     isNaN(edad) ||
     isNaN(estatura) ||
+    isNaN(peso)||
     !cir_abd || 
     !pre_san ||
     !colest ||
@@ -82,6 +82,16 @@ app.post('/api/pacientes', async (req, res) => {
     "area":{
       tipo
     }
+  }
+});
+
+const result = await db.collection('calculables').insertOne({
+  "caract_calculable": {
+    "bmi": ((peso)/(estatura/100)^2),
+    "area":{
+      tipo
+    } 
+
   }
 });
 

@@ -1,57 +1,44 @@
 'use client';
-import { useState } from 'react';
+import { useState } from "react";
+import "./App.css";
 
 export default function App() {
-  const [form, setForm] = useState({
-    nombre: '',
-    edad: '',
-    descripcion: '',
-    imagen: '',
-    estatura: '',
-    peso: '',
-    cir_abd: '',
-    pre_san: '',
-    colest: '',
-    albumina: '',
-    azu_sangui: '',
-    cons_tab: '',
-    rit_card: '',
-    cons_alcoh: '',
-    act_fis: '',
-    tipo: ''
-  });
 
+  const initialForm = {
+    nombre: '', edad: '', descripcion: '', imagen: '',
+    estatura: '', peso: '', cir_abd: '', pre_san: '',
+    colest: '', albumina: '', azu_sangui: '',
+    cons_tab: '', rit_card: '', cons_alcoh: '',
+    act_fis: '', tipo: ''
+  };
+
+  const hints = {
+    nombre: "Nombre completo",
+    edad: "Edad",
+    descripcion: "Descripción clínica",
+    peso: "Peso (kg)",
+    estatura: "Estatura (cm)",
+    rit_card: "Ritmo cardíaco",
+    azu_sangui: "Azúcar en sangre",
+    albumina: "Albúmina",
+    colest: "Colesterol",
+    pre_san: "Presión sanguínea",
+    cir_abd: "Circunferencia abdominal"
+  };
+
+  const [modo, setModo] = useState("agregar");
+  const [form, setForm] = useState(initialForm);
   const [mensaje, setMensaje] = useState('');
   const [error, setError] = useState('');
   const [pacientes, setPacientes] = useState([]);
   const [tamañoImagen, setTamañoImagen] = useState(150);
-
-  const placeholders = {
-    act_fis: 'Actividad física',
-    cons_alcoh: 'Consumo de alcohol',
-    rit_card: 'Ritmo cardíaco',
-    cons_tab: 'Consumo de tabaco',
-    azu_sangui: 'Azúcar en sangre',
-    albumina: 'Nivel de albúmina',
-    colest: 'Colesterol',
-    pre_san: 'Presión sanguínea',
-    cir_abd: 'Circunferencia abdominal en cm'
-  };
-
-  const [busqueda, setBusqueda] = useState({
-    nombre: '',
-    edad: '',
-    descripcion: ''
-  });
+  const [busqueda, setBusqueda] = useState({ nombre: '', edad: '', descripcion: '' });
 
   const handleChange = (e) => {
     const { name, value, files } = e.target;
-
     if (name === 'imagen') {
       const reader = new FileReader();
-      reader.onloadend = () => {
-        setForm({ ...form, imagen: reader.result });
-      };
+      reader.onloadend = () => setForm({ ...form, imagen: reader.result });
       if (files[0]) reader.readAsDataURL(files[0]);
     } else {
       setForm({ ...form, [name]: value });
@@ -60,8 +47,7 @@ export default function App() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError('');
-    setMensaje('');
+    setError(''); setMensaje('');
 
     try {
       const res = await fetch('http://localhost:3000/api/pacientes', {
@@ -76,27 +62,10 @@ export default function App() {
       });
 
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Error al guardar');
+      if (!res.ok) throw new Error(data.error);
 
-      setMensaje('Paciente agregado correctamente');
-      setForm({
-        nombre: '',
-        edad: '',
-        descripcion: '',
-        imagen: '',
-        estatura: '',
-        peso: '',
-        cir_abd: '',
-        pre_san: '',
-        colest: '',
-        albumina: '',
-        azu_sangui: '',
-        cons_tab: '',
-        rit_card: '',
-        cons_alcoh: '',
-        act_fis: '',
-        tipo: ''
-      });
+      setMensaje("Paciente agregado correctamente");
+      setForm(initialForm);
     } catch (err) {
       setError(err.message);
     }
@@ -105,120 +74,143 @@ export default function App() {
   const handleBusqueda = async () => {
     const params = new URLSearchParams();
     Object.entries(busqueda).forEach(([k, v]) => v && params.append(k, v));
-
-    try {
-      const res = await fetch(
-        `http://localhost:3000/api/pacientes/buscar?${params.toString()}`
-      );
-      const data = await res.json();
-      setPacientes(data);
-    } catch (err) {
-      console.error(err);
-    }
+    const res = await fetch(`http://localhost:3000/api/pacientes/buscar?${params}`);
+    const data = await res.json();
+    setPacientes(data.datos);
   };
 
   return (
-    <main className="p-4 max-w-md mx-auto">
-      <h1 className="text-2xl font-bold mb-4">Agregar Paciente</h1>
-
-      <form onSubmit={handleSubmit} className="flex flex-col gap-3">
-
-        {/* DATOS GENERALES */}
-        <input name="nombre" value={form.nombre} onChange={handleChange} placeholder="Nombre" className="p-2 border rounded" required />
-        <input name="edad" type="number" value={form.edad} onChange={handleChange} placeholder="Edad" className="p-2 border rounded" required />
-        <input name="descripcion" value={form.descripcion} onChange={handleChange} placeholder="Descripción" className="p-2 border rounded" required />
-
-        {/* MEDIDAS CORPORALES */}
-        <input name="peso" type="number" step="0.01" value={form.peso} onChange={handleChange} placeholder="Peso (kg)" className="p-2 border rounded" required />
-        <input name="estatura" type="number" step="0.01" value={form.estatura} onChange={handleChange} placeholder="Estatura (cm)" className="p-2 border rounded" required />
-
-        {/* DATOS CLÍNICOS */}
-        {[
-          'act_fis','cons_alcoh','rit_card','cons_tab',
-          'azu_sangui','albumina','colest','pre_san','cir_abd'
-        ].map((campo) => (
-          <input
-            key={campo}
-            name={campo}
-            value={form[campo]}
-            onChange={handleChange}
-            placeholder={placeholders[campo]}
-            className="p-2 border rounded"
-            required
-          />
-        ))}
-
-        <select name="tipo" value={form.tipo} onChange={handleChange} className="p-2 border rounded" required>
-          <option value="">Seleccione un área</option>
-          <option value="cardio">Cardio</option>
-          <option value="nafld">NAFLD</option>
-          <option value="features1">Features</option>
-          <option value="copd">COPD</option>
-          <option value="diabetes">Diabetes</option>
-          <option value="cirrhosis">Cirrhosis</option>
-        </select>
-
-        <input name="imagen" type="file" accept="image/*" onChange={handleChange} className="p-2 border rounded" />
-
-        <button className="bg-blue-600 text-white py-2 rounded">
-          Guardar
-        </button>
-      </form>
-
-      {mensaje && <p className="text-green-600 mt-3">{mensaje}</p>}
-      {error && <p className="text-red-600 mt-3">{error}</p>}
-
-      <h2 className="text-xl font-semibold mt-8">Buscar Paciente</h2>
-      <div className="flex flex-col gap-2">
-        {Object.keys(busqueda).map((campo) => (
-          <input
-            key={campo}
-            placeholder={`Buscar por ${campo}`}
-            value={busqueda[campo]}
-            onChange={(e) => setBusqueda({ ...busqueda, [campo]: e.target.value })}
-            className="p-2 border rounded"
-          />
-        ))}
-        <button onClick={handleBusqueda} className="bg-green-600 text-white py-2 rounded">
-          Buscar
-        </button>
+    <>
+      <div className="header">
+        <h1>Sistema de Gestión de Pacientes</h1>
+        <span>Uso Clínico Interno</span>
       </div>
 
-      <h2 className="text-xl font-semibold mt-6">Pacientes</h2>
+      <div className="mode-selector">
+        <button className={modo === "agregar" ? "active" : ""} onClick={() => setModo("agregar")}>Agregar</button>
+        <button className={modo === "buscar" ? "active" : ""} onClick={() => setModo("buscar")}>Buscar</button>
+      </div>
 
-      <label>Tamaño imagen: {tamañoImagen}px</label>
-      <input type="range" min="50" max="600" value={tamañoImagen} onChange={(e) => setTamañoImagen(Number(e.target.value))} className="w-full" />
+      {/* ================= AGREGAR ================= */}
+      {modo === "agregar" && (
+        <div className="section">
+          <h2>Registro de Paciente</h2>
+          <form onSubmit={handleSubmit}>
+            {Object.keys(hints).map(campo => (
+              <input key={campo} name={campo} value={form[campo]} onChange={handleChange} placeholder={hints[campo]} required />
+            ))}
 
-      <table className="w-full border mt-3 text-sm">
-        <thead>
-          <tr className="bg-gray-200">
-            <th>ID</th>
-            <th>Nombre</th>
-            <th>Edad</th>
-            <th>Descripción</th>
-            <th>Imagen</th>
-          </tr>
-        </thead>
-        <tbody>
-          {pacientes.map((p) => (
-            <tr key={p._id}>
-              <td>{p.id}</td>
-              <td>{p.nombre}</td>
-              <td>{p.edad}</td>
-              <td>{p.descripcion}</td>
-              <td>
-                {p.imagen && (
-                  <img
-                    src={p.imagen}
-                    style={{ width: tamañoImagen, height: tamañoImagen }}
-                    className="object-cover rounded"
-                  />
-                )}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </main>
+            <select name="cons_tab" value={form.cons_tab} onChange={handleChange} required>
+              <option value="">Consumo de tabaco</option>
+              <option value="si">Sí</option>
+              <option value="no">No</option>
+            </select>
+
+            <select name="act_fis" value={form.act_fis} onChange={handleChange} required>
+              <option value="">Actividad física</option>
+              <option value="si">Sí</option>
+              <option value="no">No</option>
+            </select>
+
+            <select name="cons_alcoh" value={form.cons_alcoh} onChange={handleChange} required>
+              <option value="">Consumo de alcohol</option>
+              <option value="bajo">Bajo</option>
+              <option value="medio">Medio</option>
+              <option value="alto">Alto</option>
+            </select>
+
+            <select name="tipo" value={form.tipo} onChange={handleChange} required>
+              <option value="">Área médica</option>
+              <option value="cardio">Cardiología</option>
+              <option value="nafld">Hígado graso</option>
+              <option value="copd">Pulmonar</option>
+              <option value="diabetes">Diabetes</option>
+              <option value="cirrhosis">Cirrhosis</option>
+            </select>
+
+            <input name="imagen" type="file" accept="image/*" onChange={handleChange} />
+            <button className="btn-save">Guardar Paciente</button>
+          </form>
+
+          {mensaje && <p className="success">{mensaje}</p>}
+          {error && <p className="error">{error}</p>}
+        </div>
+      )}
+
+      {/* ================= BUSCAR ================= */}
+      {modo === "buscar" && (
+        <div className="section">
+          <h2>Búsqueda de Pacientes</h2>
+          <div className="search-bar">
+            {Object.keys(busqueda).map(campo => (
+              <input key={campo} placeholder={`Buscar por ${campo}`} value={busqueda[campo]} onChange={(e) => setBusqueda({ ...busqueda, [campo]: e.target.value })} />
+            ))}
+            <button onClick={handleBusqueda}>Buscar</button>
+          </div>
+
+          <label>Tamaño imagen: {tamañoImagen}px</label>
+          <input type="range" min="50" max="400" value={tamañoImagen} onChange={(e) => setTamañoImagen(Number(e.target.value))} />
+
+          <table>
+            <thead>
+  <tr>
+    <th>Datos del paciente</th>
+    <th>Targets</th>
+    <th>Imagen</th>
+  </tr>
+</thead>
+            <tbody>
+  {pacientes.map(p => (
+    <tr key={p._id}>
+
+      {/* 🧍 DATOS PERSONALES */}
+      <td>
+        <div><strong>Nombre:</strong> {p.caract_comun?.nombre}</div>
+        <div><strong>Edad:</strong> {p.caract_comun?.edad}</div>
+        <div><strong>ID:</strong> {p.caract_comun?.id}</div>
+        <div><strong>Descripción:</strong> {p.caract_comun?.descripcion}</div>
+      </td>
+
+      {/* 🎯 TARGETS / RIESGOS */}
+      <td>
+        {p.riesgos ? (
+          Object.entries(p.riesgos).map(([key, value]) => (
+            <div key={key}>
+              <strong>{key}:</strong> {value}%
+            </div>
+          ))
+        ) : (
+          <div>Sin datos</div>
+        )}
+      </td>
+
+      {/* 🖼 IMAGEN */}
+      <td>
+        {p.caract_comun?.imagen ? (
+          <img
+            src={p.caract_comun.imagen}
+            style={{
+              width: tamañoImagen,
+              height: tamañoImagen,
+              objectFit: "cover",
+              borderRadius: "8px",
+              border: "1px solid #ccc"
+            }}
+          />
+        ) : (
+          <div>Sin imagen</div>
+        )}
+      </td>
+
+    </tr>
+  ))}
+</tbody>
+
+          </table>
+        </div>
+      )}
+
+      <div className="footer">© 2026 Sistema Hospitalario</div>
+    </>
   );
 }

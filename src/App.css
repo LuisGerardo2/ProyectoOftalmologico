@@ -1,42 +1,352 @@
+/* ===== CONTENEDOR GENERAL ===== */
 #root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
+  max-width: 1350px;
+  margin: auto;
+  padding: 25px;
+}
+
+/* ===== HEADER CLÍNICO ===== */
+.header {
+  background: linear-gradient(90deg, var(--azul-principal), var(--azul-secundario));
+  color: white;
+  padding: 18px 25px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  box-shadow: var(--sombra);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header h1 {
+  font-size: 22px;
+  letter-spacing: 1px;
+}
+
+.header span {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  margin-top: 30px;
+  padding: 15px;
+  text-align: center;
+  font-size: 13px;
+  color: #607d8b;
+}
+
+/* ===== SELECTOR MODO (BUSCAR / AGREGAR) ===== */
+.mode-selector {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.mode-selector button {
+  background: white;
+  color: var(--azul-principal);
+  border: 2px solid var(--azul-principal);
+}
+
+.mode-selector button.active {
+  background: var(--azul-principal);
+  color: white;
+}
+
+/* ===== SECCIONES / TARJETAS ===== */
+.section {
+  background: white;
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: var(--sombra);
+  margin-bottom: 25px;
+  transition: 0.2s;
+  
+}
+
+.section:hover {
+  transform: translateY(-2px);
+}
+
+/* ===== TÍTULOS ===== */
+h2 {
+  color: var(--azul-principal);
+  margin-bottom: 15px;
+  border-left: 5px solid var(--azul-secundario);
+  padding-left: 10px;
+}
+
+/* ===== FORMULARIOS ===== */
+form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+}
+
+/* Labels */
+label {
+  font-weight: 600;
+  color: var(--azul-secundario);
+  font-size: 13px;
+  margin-bottom: 5px;
+  display: block;
+}
+
+/* Inputs */
+input, select {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--gris-borde);
+  background: #f9fcff;
+  transition: all 0.2s ease;
+  font-size: 14px;
+}
+
+input:focus, select:focus {
+  border-color: var(--azul-secundario);
+  box-shadow: 0 0 0 3px rgba(21,101,192,0.15);
+  background: white;
+}
+
+/* ===== BOTONES ===== */
+button {
+  padding: 11px 18px;
+  border-radius: 10px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+/* Guardar */
+.btn-save {
+  background: var(--verde-medico);
+  color: white;
+}
+.btn-save:hover {
+  background: #1b5e20;
+}
+
+/* Secundario */
+.btn-secondary {
+  background: var(--azul-secundario);
+  color: white;
+}
+
+/* ===== BUSCADOR ===== */
+.search-bar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ===== TABLA HOSPITALARIA ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--sombra);
+}
+
+thead {
+  background: var(--azul-principal);
+  color: white;
+}
+
+th, td {
+  padding: 12px;
+  text-align: center;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+tr:hover {
+  background: var(--azul-claro);
+}
+
+/* ===== IMÁGENES ===== */
+img {
+  border-radius: 12px;
+  border: 2px solid #bbdefb;
+}
+
+/* ===== MENSAJES ===== */
+.success {
+  color: var(--verde-medico);
+  font-weight: bold;
+}
+
+.error {
+  color: var(--rojo-alerta);
+  font-weight: bold;
+}
+
+/* ===== CONTENEDOR DEL BOTÓN ===== */
+.form-actions {
+  grid-column: 1 / -1; /* ocupa todo el ancho del grid */
+  display: flex;
+  justify-content: flex-end; /* lo manda a la derecha */
+  margin-top: 10px;
+}
+
+/* ===== BOTÓN GUARDAR AJUSTADO ===== */
+.btn-save {
+  background: #2e7d32;
+  padding: 12px 28px;
+  font-size: 15px;
+  border-radius: 10px;
+  width: auto;        /* 🔥 evita que se estire */
+  min-width: 180px;   /* tamaño profesional */
+}
+.btn-save:hover {
+  background: #1b5e20;
+}
+
+/* ===== SECCIÓN BÚSQUEDA ===== */
+h2 {
+  color: #0b5c8a;
+}
+
+/* Inputs del buscador */
+.flex input {
+  border: 1px solid #cfd8dc;
+  border-radius: 8px;
+  padding: 10px;
+  background: #f9fcff;
+  transition: all 0.2s ease;
+}
+
+.flex input:focus {
+  outline: none;
+  border-color: #1e88e5;
+  box-shadow: 0 0 0 2px rgba(30,136,229,0.15);
+}
+
+/* Botón buscar */
+.bg-green-600 {
+  background: #1565c0 !important; /* azul médico */
+  border-radius: 8px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.bg-green-600:hover {
+  background: #0d47a1 !important;
+  transform: translateY(-1px);
+}
+
+/* ===== SLIDER ===== */
+input[type="range"] {
+  accent-color: #1565c0;
+  margin-top: 5px;
+}
+
+/* ===== TABLA MÉDICA ===== */
+table {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0, 80, 120, 0.08);
+}
+
+thead {
+  background: linear-gradient(90deg, #0b5c8a, #1565c0);
+  color: white;
+}
+
+th {
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+td, th {
+  padding: 12px;
   text-align: center;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+tbody tr:nth-child(even) {
+  background: #f4f9fd;
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+tbody tr:hover {
+  background: #e3f2fd;
+  transition: 0.2s;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
+/* Imágenes */
+img {
+  border-radius: 10px;
+  border: 2px solid #bbdefb;
 }
 
-.card {
-  padding: 2em;
+/* ===== BUSCADOR MÉDICO ===== */
+.flex {
+  margin-top: 10px;
 }
 
-.read-the-docs {
-  color: #888;
+.flex input {
+  border: 1px solid #cfd8dc;
+  border-radius: 8px;
+  padding: 10px;
+  background: #f9fcff;
+  transition: all 0.2s ease;
 }
+
+.flex input:focus {
+  outline: none;
+  border-color: #1e88e5;
+  box-shadow: 0 0 0 2px rgba(30,136,229,0.15);
+}
+
+/* Botón Buscar */
+.bg-green-600 {
+  background: #1565c0 !important;
+  font-weight: 600;
+  border-radius: 8px;
+  transition: 0.2s;
+}
+
+.bg-green-600:hover {
+  background: #0d47a1 !important;
+  transform: translateY(-1px);
+}
+
+/* ===== TABLA HOSPITALARIA ===== */
+table {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0, 80, 120, 0.08);
+}
+
+thead {
+  background: linear-gradient(90deg, #0b5c8a, #1565c0);
+  color: white;
+}
+
+th {
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+tbody tr:nth-child(even) {
+  background: #f4f9fd;
+}
+
+tbody tr:hover {
+  background: #e3f2fd;
+  transition: 0.2s;
+}
+
+input[type="range"] {
+  accent-color: #1565c0;
+}
+

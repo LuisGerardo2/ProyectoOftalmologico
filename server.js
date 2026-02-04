@@ -21,6 +21,8 @@ client.connect()
     console.log('🟢 Conectado a MongoDB');
   })
   .catch(err => console.error('❌ Error MongoDB:', err));
+
+  
 app.delete('/api/pacientes/:id', async (req, res) => {
   try {
     const id = Number(req.params.id);

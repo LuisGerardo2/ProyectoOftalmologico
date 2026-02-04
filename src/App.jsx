@@ -79,6 +79,27 @@ export default function App() {
     setPacientes(data.datos);
   };
 
+  const handleEliminar = async (idPaciente) => {
+  const confirmar = window.confirm("¿Seguro que quieres eliminar este paciente?");
+  if (!confirmar) return;
+
+  try {
+    const res = await fetch(`http://localhost:3000/api/pacientes/${idPaciente}`, {
+      method: "DELETE"
+    });
+
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error);
+
+    // Quita el paciente de la tabla sin volver a buscar
+    setPacientes(prev => prev.filter(p => p.caract_comun.id !== idPaciente));
+
+  } catch (err) {
+    alert("Error al eliminar: " + err.message);
+  }
+};
+
+
   return (
     <>
       <div className="header">
@@ -157,6 +178,7 @@ export default function App() {
     <th>Datos del paciente</th>
     <th>Targets</th>
     <th>Imagen</th>
+    <th>Acciones</th> 
   </tr>
 </thead>
             <tbody>
@@ -201,6 +223,22 @@ export default function App() {
           <div>Sin imagen</div>
         )}
       </td>
+      <td>
+  <button
+    style={{
+      background: "#d9534f",
+      color: "white",
+      border: "none",
+      padding: "8px 12px",
+      borderRadius: "6px",
+      cursor: "pointer"
+    }}
+    onClick={() => handleEliminar(p.caract_comun.id)}
+  >
+    Eliminar
+  </button>
+</td>
+
 
     </tr>
   ))}

@@ -21,6 +21,22 @@ client.connect()
     console.log('🟢 Conectado a MongoDB');
   })
   .catch(err => console.error('❌ Error MongoDB:', err));
+app.delete('/api/pacientes/:id', async (req, res) => {
+  try {
+    const id = Number(req.params.id);
+
+    await db.collection('pacientes').deleteOne({ "caract_comun.id": id });
+    await db.collection('calculables').deleteOne({ id_paciente: id });
+    await db.collection('targets').deleteOne({ id_paciente: id });
+
+    res.json({ message: "Paciente eliminado correctamente" });
+
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+
 
 app.get('/api/pacientes/buscar', async (req, res) => {
   const { nombre, id, descripcion, edad } = req.query;
